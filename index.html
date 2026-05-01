@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,600&family=Poppins:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Aesthetic Romantic Room Background */
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                        url('https://images.unsplash.com/photo-1529601352494-017772439a34?q=80&w=2000') no-repeat center center/cover;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 2. Floating Hearts Animation - Base Style */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            animation: float 6s linear infinite;
+            z-index: 2; /* In front of bg, behind card */
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Glass Box */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 15px 60px rgba(214, 51, 132, 0.2);
+            color: #333;
+            z-index: 10;
+            position: relative;
+            /* Sparkle animation on load */
+            animation: sparkleLoad 1.5s ease-out;
+        }
+
+        @keyframes sparkleLoad {
+            from { transform: scale(0.8); opacity: 0; box-shadow: 0 0 100px rgba(255, 255, 255, 1); }
+            to { transform: scale(1); opacity: 1; box-shadow: 0 15px 60px rgba(214, 51, 132, 0.2); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            margin-bottom: 35px;
+            font-weight: 500;
+            color: #d63384;
+            text-shadow: 0 2px 5px rgba(214, 51, 132, 0.1);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 10px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        #yesBtn { 
+            background: #ff4d6d;
+            color: white; 
+        }
+        
+        #yesBtn:hover {
+            background: #ff758f;
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn { 
+            background: rgba(220, 220, 220, 0.5); 
+            color: #777; 
+            border: 1px solid rgba(200, 200, 200, 0.5); 
+        }
+
+        /* Steps Management */
+        #teddy-box, #shayari-box { display: none; }
+
+        .teddy-img { 
+            width: 170px; 
+            margin-bottom: 15px;
+            border-radius: 15px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        .kiss-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #d63384;
+        }
+
+        .loading-container {
+            width: 70%;
+            height: 4px;
+            background: #f0f0f0;
+            margin: 20px auto;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: #ff4d6d;
+            animation: grow 3.5s forwards ease-in-out;
+        }
+
+        @keyframes grow { to { width: 100%; } }
+
+        /* Final Message Style */
+        .final-text {
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #444;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .title-text {
+            font-family: 'Great Vibes', cursive; /* Ultra Romantic Font */
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #d63384;
+            font-weight: 400;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        span.emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+        /* Glowing Final Yes Button */
+        #finalYesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #d63384);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.5);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 4px 15px rgba(255, 77, 109, 0.5); }
+            50% { box-shadow: 0 4px 25px rgba(255, 77, 109, 0.8); }
+            100% { box-shadow: 0 4px 15px rgba(255, 77, 109, 0.5); }
+        }
+
+        /* Flower Shower Canvas ON TOP */
+        #flowerCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999; /* Higher than everything else */
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="romanticMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <canvas id="flowerCanvas"></canvas>
+
+    <div class="glass-card">
+        <div id="question-box">
+            <h1>Do you love me?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" class="btn" onclick="showTeddy()">Yes</button>
+                <button id="noBtn" class="btn" onmouseover="dodge()">No</button>
+            </div>
+        </div>
+
+        <div id="teddy-box">
+            <img src="https://media.tenor.com/7T6_pS_6m_gAAAAj/cute-bears-kissing.gif" class="teddy-img" alt="Kissing Teddies">
+            <div class="kiss-text">
+                I love you too ❤️<br>
+                <span style="font-size: 1.1rem; opacity: 0.9; color: #555;">I miss you sooo much <span class="emoji">🥹💋</span></span>
+            </div>
+            <div class="loading-container"><div class="loading-bar"></div></div>
+        </div>
+
+        <div id="shayari-box">
+            <div class="final-text">
+                <b class="title-text">Ek Baat Bolu</b>
+                
+                <p><i>Mujhe Ye Nahi Chahiye Ki Sab Log Mujhe</i> <span class="emoji">🥹💋</span><br>
+                <i>Pyaar Kare, Mere Dil Ki Baat Samjhe,</i> <span class="emoji">🥰🫂</span><br>
+                <i>Care Kare Aur Mere Sath Rahe,</i> <span class="emoji">🫶🤌🏻</span></p><br>
+
+                <p><i>I Just Need A One Person" Jo Mujhse</i> <span class="emoji">😍😘</span><br>
+                <i>Pyaar Kare, Mere Dil Ki Baat Samjhe Aur</i> <span class="emoji">😫🫶</span><br>
+                <i>Mere Sath Hamesha Rahe,</i> <span class="emoji">🫵🥲</span></p><br>
+
+                <p><i>Aur Wo "Tum" Ho, Tum Hi Ho Jiski Wajah</i> <span class="emoji">🥺🥰🤌🏻</span><br>
+                <i>Se Hum Hamesha Khush Reh Pate Hai..</i> <span class="emoji">❤️‍🔥👑👩‍❤️‍💋‍👩</span><br>
+                <b>Stay With Me Forever You're The Reason<br>
+                Of My Happiness..!!</b> <span class="emoji">💞😘👩‍❤️‍💋‍👩</span></p>
+                
+                <p style="text-align: center; margin-top: 15px;">♥️✨👀🤌🏻🎀</p>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="finalYesBtn" class="btn" onclick="startFlowerShower()">Yes ❤️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Music Autoplay handler (needed for modern browsers)
+        window.addEventListener('click', function() {
+            document.getElementById('romanticMusic').play();
+        }, { once: true }); // Plays on first click anywhere
+
+        // Floating Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 500); // Create a heart every 0.5 seconds
+
+        // No button dodge logic
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Show Teddy step
+        function showTeddy() {
+            document.getElementById('question-box').style.display = 'none';
+            document.getElementById('teddy-box').style.display = 'block';
+
+            // Loading takes 3.5 seconds
+            setTimeout(() => {
+                document.getElementById('teddy-box').style.display = 'none';
+                document.getElementById('shayari-box').style.display = 'block';
+            }, 4000);
+        }
+
+        // --- FLOWER SHOWER LOGIC (ON TOP) ---
+        const canvas = document.getElementById('flowerCanvas');
+        const ctx = canvas.getContext('2d');
+        let flowers = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Flower {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -50; 
+                this.size = Math.random() * 20 + 15;
+                this.speed = Math.random() * 3 + 2;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+            }
+            update() {
+                this.y += this.speed;
+                this.angle += this.spin;
+                if (this.y > canvas.height) {
+                    this.y = -50;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText('🌹', 0, 0);
+                ctx.restore();
+            }
+        }
+
+        function startFlowerShower() {
+            // Hide final yes button slowly
+            document.getElementById('finalYesBtn').style.opacity = '0';
+            
+            // Show canvas and animate
+            canvas.style.display = 'block';
+            // 70 Roses for grand finale
+            for (let i = 0; i < 70; i++) {
+                flowers.push(new Flower());
+            }
+
+            function animateFlowers() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                flowers.forEach(flower => {
+                    flower.update();
+                    flower.draw();
+                });
+                requestAnimationFrame(animateFlowers);
+            }
+            animateFlowers();
+            
+            // Grand Finale card shadow
+            document.querySelector('.glass-card').style.boxShadow = "0 20px 60px rgba(214, 51, 132, 0.5)";
+        }
+    </script>
+</body>
+</html>
